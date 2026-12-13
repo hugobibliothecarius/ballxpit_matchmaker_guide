@@ -1,0 +1,672 @@
+{
+  "meta": {
+    "gameVersion": "1.308",
+    "updated": "2026-12-12"
+  },
+  "platforms": [
+    { "id": "pc", "name": "PC", "icon": "pc" },
+    { "id": "ps5", "name": "PS5", "icon": "gamepad" },
+    { "id": "xbox", "name": "Xbox", "icon": "gamepad" },
+    { "id": "switch", "name": "Switch", "icon": "handheld" },
+    { "id": "switch2", "name": "Switch 2", "icon": "handheld" },
+    { "id": "mobile", "name": "Mobile", "icon": "phone" }
+  ],
+  "balls": {
+    "bleed": { "name": "Bleed", "color": "red", "effect": "2 bleed stacks per hit (max 8). Bleeding enemies take 1 damage per stack when hit." },
+    "brood_mother": { "name": "Brood Mother", "color": "brown", "effect": "25% chance per hit to birth a baby ball." },
+    "burn": { "name": "Burn", "color": "orange", "effect": "1 burn stack per hit for 3 s (max 3), 4–8 damage per stack per second." },
+    "cell": { "name": "Cell", "color": "green", "effect": "Splits into a clone on hit, 2 times." },
+    "charm": { "name": "Charm", "color": "pink", "effect": "4% chance per hit to charm an enemy for 5 s." },
+    "dark": { "name": "Dark", "color": "purple", "effect": "3× damage, then destroys itself. 3 s cooldown." },
+    "earthquake": { "name": "Earthquake", "color": "brown", "effect": "5–13 damage in a 3×3 area." },
+    "egg_sac": { "name": "Egg Sac", "color": "brown", "effect": "Bursts into 2–4 baby balls on hit. 3 s cooldown." },
+    "flesh": { "name": "Flesh", "color": "red", "effect": "+25% speed per bounce." },
+    "freeze": { "name": "Freeze", "color": "blue", "effect": "4% chance to freeze for 5 s. Frozen enemies take 25% more damage." },
+    "ghost": { "name": "Ghost", "color": "purple", "effect": "Passes through enemies." },
+    "iron": { "name": "Iron", "color": "gray", "effect": "2× damage, 40% slower." },
+    "laser_h": { "name": "Laser (Horizontal)", "color": "pink", "effect": "9–18 damage to every enemy in the same row." },
+    "laser_v": { "name": "Laser (Vertical)", "color": "pink", "effect": "9–18 damage to every enemy in the same column." },
+    "light": { "name": "Light", "color": "yellow", "effect": "Blinds for 3 s. Blinded enemies miss 50% of their attacks." },
+    "lightning": { "name": "Lightning", "color": "yellow", "effect": "1–20 damage to up to 3 nearby enemies." },
+    "poison": { "name": "Poison", "color": "green", "effect": "1 poison stack per hit (max 5) for 6 s, 1–4 damage per stack per second." },
+    "stone": { "name": "Stone", "color": "brown", "effect": "300% damage at first, −40% per hit (min 50%)." },
+    "time": { "name": "Time", "color": "blue", "effect": "Bursts into a time snare for 20 s that freezes enemies inside." },
+    "vampire": { "name": "Vampire", "color": "red", "effect": "4.5% chance per hit to heal 1." },
+    "wind": { "name": "Wind", "color": "teal", "effect": "Passes through enemies and slows them 30% for 5 s. 25% less damage." },
+    "water": { "name": "Water", "color": "blue", "dlc": true, "effect": "Bursts into 3–5 water baby balls on hit: 30–80 damage nearby. 3 s cooldown." },
+    "force": { "name": "Force", "color": "gray", "dlc": true, "effect": "Pierces enemies. +10% damage per hit (max 200%)." },
+    "wood": { "name": "Wood", "color": "green", "dlc": true, "effect": "3–8 damage to nearby enemies. Area damage +10% per hit (max 200%)." },
+    "beast": { "name": "Beast", "color": "brown", "dlc": true, "effect": "Latches onto an enemy: 50–100 damage per second until it dies." }
+  },
+  "evolutions": {
+    "armageddon": { "name": "Armageddon", "rating": 5, "recipes": [["inferno", "storm"]], "effect": "Meteor shower for 5 s: 30–50 damage per second in a 3-tile radius." },
+    "assassin": { "name": "Assassin", "rating": 3, "recipes": [["iron", "ghost"], ["iron", "dark"]], "effect": "Passes through the front of enemies, not their back. Backstabs deal 30% more damage." },
+    "banished_flame": { "name": "Banished Flame", "rating": 4, "recipes": [["dark", "burn"]], "effect": "Darkflame stacks (max 6): 1–30 damage per stack per second, plus 1–100 when it ends." },
+    "banshee": { "name": "Banshee", "rating": 6, "recipes": [["phantom", "wraith"]], "effect": "On launch, curses every enemy on the field: 150–300 damage after 6 hits." },
+    "berserk": { "name": "Berserk", "rating": 4, "recipes": [["charm", "bleed"], ["charm", "burn"]], "effect": "30% chance per hit to make an enemy berserk for 6 s: 15–24 damage per second to its neighbors." },
+    "black_hole": { "name": "Black Hole", "rating": 3, "recipes": [["sun", "dark"], ["sun", "time"]], "effect": "Instantly kills the first non-boss enemy it hits. 7 s cooldown." },
+    "blizzard": { "name": "Blizzard", "rating": 6, "recipes": [["freeze", "wind"], ["freeze", "lightning"], ["water", "freeze"]], "effect": "Freezes enemies in a 2-tile radius for 0.8 s, 1–50 damage." },
+    "bomb": { "name": "Bomb", "rating": 5, "recipes": [["burn", "iron"]], "effect": "Explodes on hit: 150–300 damage to nearby enemies. 3 s cooldown." },
+    "brimstone": { "name": "Brimstone", "rating": 4, "recipes": [["stone", "burn"], ["poison", "burn"]], "effect": "Every second, applies burn and poison to enemies within 2 tiles (max 4 stacks)." },
+    "catapult": { "name": "Catapult", "rating": 4, "recipes": [["stone", "egg_sac"]], "effect": "Launches 3–5 stone baby balls every 1.5 s." },
+    "drill": { "name": "Drill", "rating": 3, "recipes": [["earthquake", "iron"]], "effect": "Pierces enemies, with 50% bonus damage until it reaches the back of the field." },
+    "elemental": { "name": "Elemental", "rating": 5, "recipes": [["burn", "wind", "freeze", "earthquake"]], "effect": "Applies a random burn, slow or freeze to nearby enemies on hit." },
+    "erosion": { "name": "Erosion", "rating": 5, "recipes": [["time", "wind"]], "effect": "Passes through enemies. Bonus damage equal to 3% of current health." },
+    "fireworks": { "name": "Fireworks", "rating": 4, "recipes": [["burn", "egg_sac"]], "effect": "Bursts into 3–6 fireworks: 20–30 damage each, plus burn." },
+    "flash": { "name": "Flash", "rating": 6, "recipes": [["lightning", "light"]], "effect": "After a hit, 1–3 damage to every enemy on screen, and blinds them for 2 s." },
+    "flesh_mound": { "name": "Flesh Mound", "rating": 3, "recipes": [["brood_mother", "flesh"]], "effect": "Emits a fleshy baby ball in a random direction every second." },
+    "flicker": { "name": "Flicker", "rating": 5, "recipes": [["light", "dark"]], "effect": "1–7 damage to every enemy on screen every 1.4 s." },
+    "freeze_ray": { "name": "Freeze Ray", "rating": 5, "recipes": [["freeze", "laser_h"], ["freeze", "laser_v"]], "effect": "Freeze ray: 20–50 damage along its path, 10% chance to freeze for 10 s." },
+    "frozen_flame": { "name": "Frozen Flame", "rating": 4, "recipes": [["burn", "freeze"]], "effect": "Frostburn stacks (max 4) for 20 s: 8–12 damage per stack per second, and 25% more damage taken." },
+    "glacier": { "name": "Glacier", "rating": 5, "recipes": [["freeze", "earthquake"], ["freeze", "stone"]], "effect": "Glacial spikes: 15–30 damage and a 2 s freeze, plus 6–12 damage nearby." },
+    "heart_swallower": { "name": "Heart Swallower", "rating": 2, "recipes": [["bleed", "ghost"]], "effect": "40% chance per hit to steal 1 health and cut enemy attack by 20%." },
+    "hemorrhage": { "name": "Hemorrhage", "rating": 3, "recipes": [["bleed", "iron"], ["bleed", "flesh"]], "effect": "3 bleed stacks per hit. At 12+ stacks, consumes them to deal 20% of current health." },
+    "holy_laser": { "name": "Holy Laser", "rating": 6, "recipes": [["laser_h", "laser_v"]], "effect": "24–36 damage to every enemy in the same row and column." },
+    "incubus": { "name": "Incubus", "rating": 3, "recipes": [["charm", "dark"]], "effect": "4% chance per hit to charm for 9 s. Charmed enemies curse their neighbors." },
+    "inferno": { "name": "Inferno", "rating": 4, "recipes": [["burn", "wind"], ["burn", "time"]], "effect": "Every second, adds 1 burn stack to enemies within 2 tiles." },
+    "landslide": { "name": "Landslide", "rating": 4, "recipes": [["stone", "earthquake"]], "effect": "Landslide on hit: 20–30 damage per second in a 2-tile radius for 5 s." },
+    "laser_beam": { "name": "Laser Beam", "rating": 5, "recipes": [["light", "laser_h"], ["light", "laser_v"]], "effect": "Laser on hit: 30–42 damage and an 8 s blind." },
+    "laser_cutter": { "name": "Laser Cutter", "rating": 5, "recipes": [["laser_h", "steel"], ["laser_v", "steel"]], "effect": "Constant forward laser: 100–150 damage per second." },
+    "leech": { "name": "Leech", "rating": 2, "recipes": [["brood_mother", "bleed"]], "effect": "Attaches a leech that adds 2 bleed stacks per second (max 24)." },
+    "lightning_bug": { "name": "Lightning Bug", "rating": 5, "recipes": [["lightning", "brood_mother"]], "effect": "Spawns a bug per hit: 1–80 damage to up to 3 nearby enemies." },
+    "lightning_rod": { "name": "Lightning Rod", "rating": 5, "recipes": [["lightning", "iron"]], "effect": "Plants a rod: every 3 s, 1–30 damage to up to 8 nearby enemies." },
+    "lovestruck": { "name": "Lovestruck", "rating": 2, "recipes": [["charm", "light"], ["charm", "lightning"], ["charm", "time"]], "effect": "Lovestruck for 20 s: each enemy attack has a 50% chance to heal you for 5." },
+    "maggot": { "name": "Maggot", "rating": 4, "recipes": [["brood_mother", "cell"]], "effect": "Infests enemies, which burst into 1–2 baby balls on death." },
+    "magma": { "name": "Magma", "rating": 4, "recipes": [["burn", "earthquake"]], "effect": "Lava blobs: 15–30 damage and burn, plus 6–12 damage nearby." },
+    "mosquito_king": { "name": "Mosquito King", "rating": 6, "recipes": [["vampire", "brood_mother"]], "effect": "Spawns a mosquito per hit: 80–120 damage. Kills steal 1 health." },
+    "mosquito_kingdom": { "name": "Mosquito Kingdom", "rating": 7, "recipes": [["mosquito_king", "mosquito_swarm"]], "effect": "Spawns 1–2 mosquitoes per hit: 100–150 damage. Kills steal 2 health." },
+    "mosquito_swarm": { "name": "Mosquito Swarm", "rating": 7, "recipes": [["vampire", "egg_sac"]], "effect": "Bursts into 3–6 mosquitoes: 80–120 damage. Kills steal 1 health." },
+    "nosferatu": { "name": "Nosferatu", "rating": 5, "recipes": [["vampire_lord", "spider_queen", "mosquito_king"]], "effect": "Spawns a vampire bat per bounce: 132–176 damage on hit." },
+    "noxious": { "name": "Noxious", "rating": 4, "recipes": [["wind", "poison"], ["wind", "dark"]], "effect": "Passes through enemies. 3 poison stacks to enemies within 2 tiles for 4 s." },
+    "nuclear_bomb": { "name": "Nuclear Bomb", "rating": 6, "recipes": [["bomb", "poison"]], "effect": "Explodes: 300–500 damage nearby, plus radiation (max 5 stacks, +10% damage taken each). 3 s cooldown." },
+    "offspring": { "name": "Offspring", "rating": 3, "recipes": [["cell", "flesh"]], "effect": "Splits into a clone on hit, 4 times." },
+    "overgrowth": { "name": "Overgrowth", "rating": 5, "recipes": [["earthquake", "cell"], ["wood", "time"]], "effect": "Overgrowth stacks: at 3, 150–200 damage in a 3×3 area." },
+    "petrify": { "name": "Petrify", "rating": 8, "recipes": [["stone", "flesh"]], "effect": "On launch, petrifies enemies in its line of sight for 1.5 s: 50–120 damage." },
+    "phantom": { "name": "Phantom", "rating": 3, "recipes": [["dark", "ghost"]], "effect": "Curses enemies on hit: 100–200 damage after 5 hits." },
+    "radiation_beam": { "name": "Radiation Beam", "rating": 5, "recipes": [["laser_h", "poison"], ["laser_v", "poison"], ["laser_h", "cell"], ["laser_v", "cell"]], "effect": "Beam: 24–48 damage and radiation (max 5 stacks, +10% damage taken each)." },
+    "reaper": { "name": "Reaper", "rating": 4, "recipes": [["soul_sucker", "heart_swallower"]], "effect": "10% chance per hit to kill the enemy outright and heal you for 5." },
+    "sacrifice": { "name": "Sacrifice", "rating": 2, "recipes": [["bleed", "dark"]], "effect": "4 bleed stacks per hit (max 15), and a curse: 50–100 damage after 5 hits." },
+    "sandstorm": { "name": "Sandstorm", "rating": 5, "recipes": [["earthquake", "wind"], ["stone", "wind"]], "effect": "Passes through enemies: 10–20 damage per second, and blinds nearby enemies for 3 s." },
+    "satan": { "name": "Satan", "rating": 7, "recipes": [["incubus", "succubus"]], "effect": "Burns every active enemy (max 5 stacks, 10–20 per stack per second) and makes them berserk." },
+    "shotgun": { "name": "Shotgun", "rating": 4, "recipes": [["iron", "egg_sac"]], "effect": "After a wall hit, fires 3–7 fast iron baby balls." },
+    "sniper": { "name": "Sniper", "rating": 5, "recipes": [["shotgun", "assassin"]], "effect": "Pierces. After a wall hit, fires 3–7 piercing sniper baby balls." },
+    "soul_sucker": { "name": "Soul Sucker", "rating": 3, "recipes": [["vampire", "ghost"]], "effect": "Passes through enemies. 30% chance per enemy to steal 1 health and cut its attack by 20%." },
+    "spider_queen": { "name": "Spider Queen", "rating": 4, "recipes": [["brood_mother", "egg_sac"], ["beast", "egg_sac"]], "effect": "25% chance per hit to birth an Egg Sac." },
+    "steel": { "name": "Steel", "rating": 3, "recipes": [["iron", "stone"]], "effect": "2× damage, 50% slower. +10% damage per hit, up to 300%." },
+    "storm": { "name": "Storm", "rating": 5, "recipes": [["lightning", "wind"], ["water", "lightning"]], "effect": "Every second, lightning strikes nearby enemies for 1–40 damage." },
+    "succubus": { "name": "Succubus", "rating": 1, "recipes": [["charm", "vampire"]], "effect": "4% chance per hit to charm for 9 s. Heals 1 when it hits a charmed enemy." },
+    "sun": { "name": "Sun", "rating": 7, "recipes": [["burn", "light"]], "effect": "Blinds enemies in view and adds 1 burn stack per second (max 5, 6–12 per stack per second)." },
+    "swamp": { "name": "Swamp", "rating": 4, "recipes": [["poison", "earthquake"], ["water", "poison"]], "effect": "Tar blobs: 15–30 damage, 50% slow for 7 s, and poison (max 8)." },
+    "time_bomb": { "name": "Time Bomb", "rating": 6, "recipes": [["time", "bomb"]], "effect": "Throws a bomb every few seconds: 80–120 damage nearby." },
+    "timestop": { "name": "Timestop", "rating": 3, "recipes": [["time", "freeze"]], "effect": "Freezes everything for 5 s, then destroys itself. 30 s cooldown." },
+    "tumor": { "name": "Tumor", "rating": 3, "recipes": [["radiation_beam", "flesh"]], "effect": "Enemies with a tumor die after 40 s. Bosses are immune." },
+    "vampire_lord": { "name": "Vampire Lord", "rating": 3, "recipes": [["vampire", "bleed"], ["vampire", "dark"]], "effect": "3 bleed stacks per hit. At 10+ stacks, heals 1 and consumes them." },
+    "venom": { "name": "Venom", "rating": 4, "recipes": [["poison", "freeze"], ["poison", "beast"]], "effect": "1 venom stack per hit (max 8): 3–6 damage per stack per second, and slows." },
+    "virus": { "name": "Virus", "rating": 5, "recipes": [["poison", "bleed"], ["poison", "ghost"], ["poison", "cell"]], "effect": "Disease stacks (max 8) for 6 s: 3–6 damage per stack per second, 15% chance per second to spread." },
+    "voluptuous_egg_sac": { "name": "Voluptuous Egg Sac", "rating": 4, "recipes": [["egg_sac", "cell"]], "effect": "Bursts into 2–3 Egg Sacs on hit. 3 s cooldown." },
+    "warp": { "name": "Warp", "rating": 2, "recipes": [["time", "light"]], "effect": "After each hit, warps to a random spot and speeds up 5%." },
+    "wraith": { "name": "Wraith", "rating": 3, "recipes": [["freeze", "ghost"]], "effect": "Freezes enemies it passes through for 0.8 s." },
+    "x_ray": { "name": "X Ray", "rating": 7, "recipes": [["holy_laser", "laser_beam"]], "effect": "X-shaped laser: 50–75 damage and radiation (max 5 stacks, +10% damage taken each)." },
+    "zombie": { "name": "Zombie", "rating": 1, "recipes": [["vampire", "flesh"]], "effect": "Infected enemies have a 40% chance to rise as friendly zombies on death." },
+    "ash": { "name": "Ash", "rating": 3, "dlc": true, "recipes": [["wood", "burn"]], "effect": "Passes through enemies and leaves an ash trail for 5 s. The ash adds 1 burn stack per second (max 4, 2–5 damage per stack per second)." },
+    "bullet": { "name": "Bullet", "rating": 4, "dlc": true, "recipes": [["iron", "force"]], "effect": "Pierces. Starts at 1000% damage, then loses 200% per hit, down to 100%." },
+    "fruit": { "name": "Fruit", "rating": 1, "dlc": true, "recipes": [["wood", "cell"]], "effect": "Destroyed after hitting 3 enemies. Heals you for 5 if it comes back." },
+    "gale": { "name": "Gale", "rating": 5, "dlc": true, "recipes": [["force", "wind"]], "effect": "Knocks enemies into the air so balls pass under them: 100–150 damage on landing." },
+    "hedgehog": { "name": "Hedgehog", "rating": 4, "dlc": true, "recipes": [["beast", "bleed"]], "effect": "3 bleed stacks per hit (max 10), plus 1–3 spiky baby balls." },
+    "ironwood": { "name": "Ironwood", "rating": 5, "dlc": true, "recipes": [["iron", "wood"]], "effect": "10–15 damage to nearby enemies. Area damage grows by 15% per hit, up to 300%." },
+    "ivy": { "name": "Ivy", "rating": 5, "dlc": true, "recipes": [["wood", "poison"]], "effect": "1 ivy stack per hit, 1–4 damage per stack per second. At 5 stacks, they burst for 100–150 damage on every nearby enemy." },
+    "kaiju": { "name": "Kaiju", "rating": 6, "dlc": true, "recipes": [["beast", "earthquake"]], "effect": "Moves slowly and deals 3× damage. 50–130 damage per second to nearby enemies." },
+    "misfortune": { "name": "Misfortune", "rating": 5, "dlc": true, "recipes": [["dark", "force"]], "effect": "First hit: 5× damage and a curse on every enemy, 20–40 damage after 5 more hits. Then destroys itself. 4 s cooldown." },
+    "mudslide": { "name": "Mudslide", "rating": 5, "dlc": true, "recipes": [["landslide", "water"], ["sandstorm", "water"]], "effect": "Destroys itself on hit and leaves a mudslide for 5 s: 30–40 damage per second and a slow in a 2-tile radius." },
+    "rot": { "name": "Rot", "rating": 3, "dlc": true, "recipes": [["water", "wood"]], "effect": "Bonus damage equal to 20% of current health, then destroys itself. 5 s cooldown." },
+    "siren": { "name": "Siren", "rating": 1, "dlc": true, "recipes": [["water", "charm"], ["water", "ghost"]], "effect": "Passes through enemies. 6% chance per hit to charm for 9 s." },
+    "stalagmite": { "name": "Stalagmite", "rating": 5, "dlc": true, "recipes": [["force", "earthquake"]], "effect": "20–25 damage in a 3×3 area, and knocks enemies into the air so balls pass under them." },
+    "steam": { "name": "Steam", "rating": 4, "dlc": true, "recipes": [["water", "burn"]], "effect": "Passes through enemies and leaves a steam trail for 6 s: 20–40 damage per second." },
+    "thunderbird": { "name": "Thunderbird", "rating": 6, "dlc": true, "recipes": [["lightning", "beast"]], "effect": "Latches on: 80–120 damage per second, and lightning deals 1–40 damage to nearby enemies." },
+    "tsunami": { "name": "Tsunami", "rating": 5, "dlc": true, "recipes": [["water", "earthquake"]], "effect": "Passes through enemies: 80–150 damage in a large area. Destroyed at the field edge." },
+    "water_bug": { "name": "Water Bug", "rating": 3, "dlc": true, "recipes": [["water", "brood_mother"]], "effect": "Births a baby ball on every hit." },
+    "waterfall": { "name": "Waterfall", "rating": 3, "dlc": true, "recipes": [["water", "force"]], "effect": "Destroys itself on hit and leaves a waterfall for 8 s: 10–15 damage per second in a 2-tile radius." },
+    "werewolf": { "name": "Werewolf", "rating": 5, "dlc": true, "recipes": [["beast", "vampire"]], "effect": "Latches on until the enemy dies: 100–150 damage per second. 30% chance to heal 3 on the kill." },
+    "wolfpack": { "name": "Wolfpack", "rating": 5, "dlc": true, "recipes": [["beast", "brood_mother"]], "effect": "Launches with 2 extra copies. Each latches onto an enemy: 50–100 damage per second until it dies." }
+  },
+  "passives": {
+    "ardent_tire": { "name": "Ardent Tire", "recipe": ["wagon_wheel", "rubber_headband"], "effect": "Each bounce adds 10% speed and 5% damage." },
+    "argent_stopwatch": { "name": "Argent Stopwatch", "recipe": ["hourglass", "silver_bullet"], "effect": "Balls deal 200% damage, −20% per bounce (min 100%)." },
+    "arrow_of_fate": { "name": "Arrow of Fate", "recipe": ["lovers_quiver", "hand_mirror"], "effect": "Enemy projectiles no longer hurt you. Shoots 1–2 baby balls when one hits you." },
+    "baby_armor": { "name": "Baby Armor", "dlc": true, "recipe": ["hand_me_downs", "iron_onesie"], "effect": "Each shot launches 1–3 baby balls with the properties of the ball shot." },
+    "baby_rattle": { "name": "Baby Rattle", "effect": "1.5× baby balls, but your aim becomes scattered." },
+    "bent_spyglass": { "name": "Bent Spyglass", "dlc": true, "effect": "Balls shot while aiming backward deal 60% more damage." },
+    "blood_kunai": { "name": "Blood Kunai", "dlc": true, "recipe": ["everflowing_goblet", "kunai"], "effect": "Bonus damage equal to 0.6% of the target's current health." },
+    "bottled_tornado": { "name": "Bottled Tornado", "effect": "Catching a special ball shoots 1–3 baby balls in random directions." },
+    "breastplate": { "name": "Breastplate", "effect": "10% less damage taken." },
+    "charged_bow": { "name": "Charged Bow", "dlc": true, "recipe": ["charged_bracelet", "shortbow"], "effect": "Area effects trigger at the nearest enemy, +30% area range, +20% fire rate." },
+    "charged_bracelet": { "name": "Charged Bracelet", "dlc": true, "effect": "+20% range for all ball area effects." },
+    "cornucopia": { "name": "Cornucopia", "recipe": ["baby_rattle", "war_horn"], "effect": "Each time baby balls are created, 0–1 extra spawns." },
+    "cracked_cinderblock": { "name": "Cracked Cinderblock", "dlc": true, "effect": "After a special ball passes through a wall, 1–3 baby balls spawn where it comes out." },
+    "crown_of_thorns": { "name": "Crown of Thorns", "effect": "Destroys the 2 nearest enemies when you are hit at close range." },
+    "crystal_decanter": { "name": "Crystal Decanter", "dlc": true, "effect": "Balls deal 20% more damage while in orbit." },
+    "cursed_elixir": { "name": "Cursed Elixir", "effect": "10% chance for a poisoned enemy to return as a 240 HP zombie that fights for you." },
+    "deadeyes_amulet": { "name": "Deadeye's Amulet", "effect": "Critical hits deal 10–15 bonus damage." },
+    "deadeyes_cross": { "name": "Deadeye's Cross", "recipe": ["diamond_dagger", "sapphire_dagger", "ruby_dagger", "emerald_dagger"], "effect": "Crit chance becomes 60%." },
+    "diamond_dagger": { "name": "Diamond Hilted Dagger", "effect": "20% crit chance on enemies hit from the front." },
+    "eldritch_dagger": { "name": "Eldritch Dagger", "dlc": true, "recipe": ["diamond_dagger", "eldritch_gauntlet"], "effect": "The first hit after a right-wall hit explodes: 30–50 damage nearby." },
+    "eldritch_gauntlet": { "name": "Eldritch Gauntlet", "dlc": true, "effect": "+20% to the bonus damage after a right-wall hit." },
+    "emerald_dagger": { "name": "Emerald Hilted Dagger", "effect": "20% crit chance on enemies hit on their right side." },
+    "everflowing_goblet": { "name": "Everflowing Goblet", "effect": "Heals past max health at 20% efficiency." },
+    "eyeless_spyglass": { "name": "Eyeless Spyglass", "dlc": true, "recipe": ["bent_spyglass", "silver_blindfold"], "effect": "Crit chance rises to 30% while you aim backward." },
+    "fleet_feet": { "name": "Fleet Feet", "effect": "10% more movement speed, and full speed while shooting." },
+    "fractured_boulder": { "name": "Fractured Boulder", "dlc": true, "effect": "+10% area and status damage." },
+    "frozen_spike": { "name": "Frozen Spike", "effect": "Frozen enemies emit a chill: 10–20 damage to nearby enemies." },
+    "full_metal_rapier": { "name": "Full Metal Rapier", "recipe": ["iron_onesie", "sword_breaker"], "effect": "+1% damage per baby ball and per enemy on the field." },
+    "ghostly_corset": { "name": "Ghostly Corset", "effect": "Balls pass through enemies, +20% damage on side hits." },
+    "ethereal_cloak": { "name": "Ethereal Cloak", "effect": "Balls pass through enemies, +25% damage until the back of the field." },
+    "goniometer": { "name": "Goniometer", "dlc": true, "effect": "First bounce deals up to 100% more damage the closer its angle is to a perfect diagonal." },
+    "gracious_impaler": { "name": "Gracious Impaler", "recipe": ["reachers_spear", "deadeyes_amulet"], "effect": "Critical hits have a 5% chance to kill outright." },
+    "grotesque_artillery": { "name": "Grotesque Artillery", "recipe": ["turret", "hand_fan"], "effect": "Every 8 s, shoots a random level 1 special ball at enemies." },
+    "hand_drill": { "name": "Hand Drill", "dlc": true, "effect": "Each time a ball loops around, its next hit deals 30% more damage." },
+    "hand_fan": { "name": "Hand Fan", "effect": "Enemies in your column move 50% slower." },
+    "hand_me_downs": { "name": "Hand Me Downs", "dlc": true, "effect": "Each shot also launches 1–2 baby balls." },
+    "hand_mirror": { "name": "Hand Mirror", "effect": "50% chance for projectiles to reflect off you for 20–40 damage." },
+    "handheld_rupture": { "name": "Handheld Rupture", "dlc": true, "recipe": ["cracked_cinderblock", "fractured_boulder"], "effect": "A warping special ball causes an earthquake (5–13 damage nearby). +20% area and status damage." },
+    "hourglass": { "name": "Hourglass", "effect": "Balls deal 150% damage, −30% per bounce (min 50%)." },
+    "inglorious_hammer": { "name": "Inglorious Hammer", "recipe": ["platinum_dumbbell", "upturned_hatchet"], "effect": "A ball that hits a wall or the back of the field also hits a random enemy for 50% bonus damage." },
+    "iron_onesie": { "name": "Iron Onesie", "effect": "+0.5% damage per baby ball on the field." },
+    "jugglers_club": { "name": "Juggler's Club", "dlc": true, "effect": "On first landing, balls deal 5–15 damage to nearby enemies." },
+    "jugglers_wheel": { "name": "Juggler's Wheel", "dlc": true, "recipe": ["jugglers_club", "wagon_wheel"], "effect": "On first landing, balls deal 15–25 damage to nearby enemies in a large area." },
+    "kiss_of_death": { "name": "Kiss of Death", "effect": "Charmed enemies have a 10% chance to die when the charm ends." },
+    "kris_knife": { "name": "Kris Knife", "dlc": true, "effect": "Backstabs deal 10–15 bonus damage until the ball hits the back of the field." },
+    "kunai": { "name": "Kunai", "dlc": true, "effect": "Balls deal 10–15 bonus damage to bosses and minibosses." },
+    "levitating_rock": { "name": "Levitating Rock", "dlc": true, "recipe": ["fractured_boulder", "magic_staff"], "effect": "+20% area and status damage." },
+    "liquid_flame": { "name": "Liquid Flame", "dlc": true, "recipe": ["crystal_decanter", "midnight_oil"], "effect": "Hits on burning enemies ignite them for 20–30 bonus fire damage. Orbiting balls are always on fire." },
+    "lovers_quiver": { "name": "Lover's Quiver", "effect": "40% chance for a projectile to heal you for 1 instead of hurting you." },
+    "magic_staff": { "name": "Magic Staff", "effect": "+20% area damage (Earthquake, Laser, Lightning)." },
+    "midnight_oil": { "name": "Midnight Oil", "effect": "Hits on burning enemies ignite them for 10–20 bonus fire damage on the next hit." },
+    "mystic_dipper": { "name": "Mystic Dipper", "dlc": true, "recipe": ["ancient_ladle", "magic_staff"], "effect": "10% chance per bounce to create a copy of one component. +40% area damage." },
+    "ancient_ladle": { "name": "Ancient Ladle", "dlc": true, "effect": "6% chance per bounce for the fused ball to spawn a copy of one of its components." },
+    "odiferous_shell": { "name": "Odiferous Shell", "recipe": ["wretched_onion", "breastplate"], "effect": "Enemies you touch have a 50% chance to die instantly." },
+    "peacemaker": { "name": "Peacemaker", "dlc": true, "recipe": ["silver_bullet", "silver_revolver"], "effect": "Balls pierce and deal 100% more damage to the first enemy they hit." },
+    "platinum_dumbbell": { "name": "Platinum Dumbbell", "effect": "+12% damage until the ball reaches the back of the field." },
+    "pressure_valve": { "name": "Pressure Valve", "effect": "Enemies explode on death: 20–30 damage to adjacent enemies." },
+    "protective_charm": { "name": "Protective Charm", "effect": "A shield blocks the next damage taken. Recharges after 60 s." },
+    "radiant_feather": { "name": "Radiant Feather", "effect": "20% faster ball launch, with a slight knockback on each shot." },
+    "reachers_drill": { "name": "Reacher's Drill", "dlc": true, "recipe": ["hand_drill", "reachers_spear"], "effect": "After a ball loops around, its crit chance rises to 30%." },
+    "reachers_spear": { "name": "Reacher's Spear", "effect": "20% crit chance on enemies in your column." },
+    "relentless_whip": { "name": "Relentless Whip", "dlc": true, "recipe": ["bottled_tornado", "spiked_discipline"], "effect": "A special ball that hits the bottom of the screen launches 0–2 baby balls with its properties." },
+    "remote_detonator": { "name": "Remote Detonator", "recipe": ["pressure_valve", "magnet"], "effect": "Enemies spawn a level 1 bomb ball on death." },
+    "magnet": { "name": "Magnet", "effect": "+1 tile of pickup and catch range." },
+    "rubber_headband": { "name": "Rubber Headband", "effect": "Balls start at 70% speed and gain 20% per bounce (max 200%)." },
+    "ruby_dagger": { "name": "Ruby Hilted Dagger", "effect": "15% crit chance on enemies hit from behind." },
+    "rusted_blade": { "name": "Rusted Blade", "dlc": true, "effect": "Each bleed application adds 2 extra stacks." },
+    "sands_of_time": { "name": "Sands of Time", "dlc": true, "recipe": ["hourglass", "test_tube"], "effect": "Balls deal more damage the faster they move, up to 200%." },
+    "sapphire_dagger": { "name": "Sapphire Hilted Dagger", "effect": "30% crit chance on enemies hit on their left side." },
+    "shadow_blade": { "name": "Shadow Blade", "dlc": true, "recipe": ["kris_knife", "ruby_dagger"], "effect": "70% crit chance on enemies hit in the back." },
+    "shortbow": { "name": "Shortbow", "effect": "15% faster fire rate." },
+    "silver_blindfold": { "name": "Silver Blindfold", "effect": "20% crit chance on blinded enemies." },
+    "silver_bullet": { "name": "Silver Bullet", "effect": "+20% damage until the ball hits a wall." },
+    "silver_revolver": { "name": "Silver Revolver", "dlc": true, "effect": "Balls pierce and deal 50% more damage to the first enemy they hit." },
+    "slingshot": { "name": "Slingshot", "effect": "25% chance to launch a baby ball when you pick up a gem." },
+    "soul_reaver": { "name": "Soul Reaver", "recipe": ["vampiric_sword", "everflowing_goblet"], "effect": "Each kill heals 1. Heals past max health at 30% efficiency." },
+    "spiked_collar": { "name": "Spiked Collar", "effect": "30–50 damage to an enemy the first time you enter its melee range." },
+    "spiked_discipline": { "name": "Spiked Discipline", "dlc": true, "effect": "After a ball hits the bottom of the screen, its next hit deals 50% more damage." },
+    "spiked_shield": { "name": "Spiked Shield", "dlc": true, "recipe": ["spiked_collar", "steel_bulwark"], "effect": "+50% shield size. Each special ball bounce throws a spike at a random enemy: 50–90 damage." },
+    "steel_bulwark": { "name": "Steel Bulwark", "dlc": true, "effect": "+20% shield size." },
+    "sword_breaker": { "name": "Sword Breaker", "effect": "Balls deal 40% less damage, +1% per enemy on the field." },
+    "teardrop_dagger": { "name": "Teardrop Dagger", "dlc": true, "recipe": ["sapphire_dagger", "teardrop_necklace"], "effect": "On a return trajectory, balls deal 100% more damage and move 20% faster." },
+    "teardrop_necklace": { "name": "Teardrop Necklace", "dlc": true, "effect": "Balls deal 50% more damage on a return trajectory." },
+    "test_tube": { "name": "Test Tube", "dlc": true, "effect": "Balls deal more damage the faster they move, up to 100%." },
+    "tilted_dagger": { "name": "Tilted Dagger", "dlc": true, "recipe": ["emerald_dagger", "goniometer"], "effect": "Hits on an enemy's right side: 60% crit chance, and the ball bounces horizontally." },
+    "tormentors_mask": { "name": "Tormentor's Mask", "recipe": ["spiked_collar", "crown_of_thorns"], "effect": "10% chance for an enemy to die the first time it detects you." },
+    "turret": { "name": "Turret", "effect": "Floats around you and shoots a baby ball every 2 s." },
+    "upturned_hatchet": { "name": "Upturned Hatchet", "effect": "+80% damage after hitting the back of the field, −20% before." },
+    "vampires_kiss": { "name": "Vampire's Kiss", "dlc": true, "recipe": ["rusted_blade", "vampiric_sword"], "effect": "Each bleed application adds 3 extra stacks. Bleed damage has a 0.2% chance to heal 1." },
+    "vampiric_sword": { "name": "Vampiric Sword", "effect": "Each kill heals 5, but each enemy shot deals 2 damage to you." },
+    "volatile_explosive": { "name": "Volatile Explosive", "dlc": true, "recipe": ["pressure_valve", "wrapped_explosive"], "effect": "Enemies explode on death: 40–60 damage nearby." },
+    "wagon_wheel": { "name": "Wagon Wheel", "effect": "Each wall hit gives the next ball hit 30% more damage." },
+    "war_horn": { "name": "War Horn", "effect": "Baby balls deal 20% more damage." },
+    "windweaver": { "name": "Windweaver", "recipe": ["bottled_tornado", "slingshot"], "effect": "Shoots a level 1 Wind ball each time you pick up a gem." },
+    "wings_of_the_anointed": { "name": "Wings of the Anointed", "recipe": ["radiant_feather", "fleet_feet"], "effect": "Balls move 40% faster, you move 20% faster, and ground hazards no longer affect you." },
+    "wrapped_explosive": { "name": "Wrapped Explosive", "dlc": true, "effect": "The first time a ball hits a wall, it explodes: 20–30 damage nearby." },
+    "wretched_onion": { "name": "Wretched Onion", "effect": "6–12 damage per second to enemies within 2 tiles." }
+  },
+  "generalPassives": ["argent_stopwatch", "soul_reaver", "odiferous_shell", "wings_of_the_anointed", "sands_of_time", "peacemaker"],
+  "avoidEvolutions": [
+    { "id": "succubus", "why": "Weakest of the charm evolutions. Take it only as a step to Satan." },
+    { "id": "lovestruck", "why": "Heals, but deals almost no damage." },
+    { "id": "shotgun", "why": "Weak on its own. Take it only as a step to Sniper." },
+    { "id": "steel", "why": "Weak on its own. Take it only as a step to Laser Cutter." },
+    { "id": "sacrifice", "why": "Bleed and Dark each make stronger evolutions." }
+  ],
+  "characters": {
+    "warrior": {
+      "name": "The Warrior", "ball": "bleed",
+      "ability": "No special ability.",
+      "passives": [
+        { "id": "vampires_kiss", "why": "Extra bleed stacks on every Bleed hit." },
+        { "id": "cornucopia", "why": "More baby balls from every source." }
+      ]
+    },
+    "false_messiah": {
+      "name": "The False Messiah", "ball": "bleed", "platforms": ["pc"], "sameAs": "warrior", "firstOnly": true,
+      "ability": "On Twitch, the audience votes on some choices and random events. Otherwise plays like The Warrior.",
+      "note": "PC only, with the Twitch Extension. Can't be the second character. Takes a second character only when the audience character vote is on."
+    },
+    "itchy_finger": {
+      "name": "The Itchy Finger", "ball": "burn",
+      "ability": "Fires twice as fast with scattered aim, launches any ready ball, and moves at full speed while shooting.",
+      "passives": [
+        { "id": "cornucopia", "why": "Baby Rattle's scattered aim costs nothing: aim is already scattered." },
+        { "id": "liquid_flame", "why": "Burn is always on the target, so the bonus fire damage keeps triggering." },
+        { "id": "charged_bow", "why": "Another 20% fire rate on top of the doubled rate." }
+      ],
+      "avoid": [
+        { "ids": ["fleet_feet"], "label": "Fleet Feet", "why": "Already moves at full speed while shooting: half of the effect is wasted." }
+      ]
+    },
+    "repentant": {
+      "name": "The Repentant", "ball": "freeze",
+      "ability": "+5% damage per bounce. Balls that hit the back wall come back to you, hitting every enemy on the way.",
+      "passives": [
+        { "id": "teardrop_dagger", "why": "Balls coming back from the back wall are on a return trajectory." },
+        { "id": "inglorious_hammer", "why": "Upturned Hatchet's +80% applies after the back wall, so to the whole trip back." },
+        { "id": "ardent_tire", "why": "Speed and damage per bounce stack with the +5% per bounce." },
+        { "id": "frozen_spike", "why": "Freeze is the starting ball: frozen enemies chill their neighbors." }
+      ],
+      "avoid": [
+        { "ids": ["hourglass"], "label": "Hourglass on its own", "why": "Loses 30% per bounce, down to 50%: the opposite of damage that grows per bounce." }
+      ]
+    },
+    "cohabitants": {
+      "name": "The Cohabitants", "ball": "brood_mother",
+      "ability": "Every ball launches with a mirrored copy. Balls deal half damage.",
+      "passives": [
+        { "id": "cornucopia", "why": "Mirrored Brood Mother hits create more baby balls to multiply." },
+        { "id": "baby_armor", "why": "Each shot also launches baby balls that copy the ball." },
+        { "id": "full_metal_rapier", "why": "Damage grows with every baby ball on the field." }
+      ]
+    },
+    "cogitator": {
+      "name": "The Cogitator", "ball": "laser_v",
+      "ability": "Chooses upgrades, fusions and evolutions automatically.",
+      "note": "Upgrades are picked automatically: this plan shows what to hope for."
+    },
+    "embedded": {
+      "name": "The Embedded", "ball": "poison",
+      "ability": "Balls pierce enemies until they hit a wall.",
+      "passives": [
+        { "id": "argent_stopwatch", "why": "Silver Bullet's bonus lasts until the wall, and a piercing ball hits every enemy before it." },
+        { "id": "cursed_elixir", "why": "Poisoned enemies can come back as allies." }
+      ],
+      "avoid": [
+        { "ids": ["ethereal_cloak", "ghostly_corset"], "label": "Ethereal Cloak, Ghostly Corset", "why": "Their main effect, passing through enemies, is already built in." }
+      ]
+    },
+    "shade": {
+      "name": "The Shade", "ball": "dark",
+      "ability": "Balls launch from the back of the field. 10% base crit chance.",
+      "passives": [
+        { "id": "shadow_blade", "why": "Rewards hits from behind, where Shade's balls start." },
+        { "id": "deadeyes_cross", "why": "Builds on the 10% base crit chance." },
+        { "id": "gracious_impaler", "why": "Crits can kill outright." }
+      ]
+    },
+    "shieldbearer": {
+      "name": "The Shieldbearer", "ball": "iron",
+      "ability": "A large shield bounces balls back. Each shield bounce adds 100% damage.",
+      "passives": [
+        { "id": "spiked_shield", "why": "Bigger shield, and each special ball bounce throws a spike." },
+        { "id": "odiferous_shell", "why": "The shield holds the front line: enemies that touch you can die." },
+        { "id": "arrow_of_fate", "why": "Enemy projectiles stop hurting you." },
+        { "id": "tormentors_mask", "why": "Enemies can die when they first detect you." }
+      ]
+    },
+    "spendthrift": {
+      "name": "The Spendthrift", "ball": "vampire",
+      "ability": "Fires every equipped ball at once in a wide arc.",
+      "passives": [
+        { "id": "wings_of_the_anointed", "why": "Faster balls bring the volley back sooner." }
+      ]
+    },
+    "juggler": {
+      "name": "The Juggler", "ball": "lightning",
+      "ability": "Lobs balls at a target point. They start bouncing once they land.",
+      "passives": [
+        { "id": "jugglers_wheel", "why": "Area damage when a lobbed ball lands." },
+        { "id": "levitating_rock", "why": "More area and status damage for Lightning." }
+      ]
+    },
+    "empty_nester": {
+      "name": "The Empty Nester", "ball": "ghost",
+      "ability": "No baby balls. Each shot fires several copies of one equipped special ball.",
+      "passives": [
+        { "id": "deadeyes_cross", "why": "60% crit chance on every copy." },
+        { "id": "blood_kunai", "why": "Bonus damage from current health, on every copy." }
+      ],
+      "avoid": [
+        { "ids": ["baby_rattle", "war_horn", "cornucopia", "iron_onesie", "hand_me_downs", "baby_armor"], "label": "Baby-ball passives", "why": "This character has no baby balls." },
+        { "ids": ["maggot", "brood_mother", "egg_sac"], "label": "Brood Mother, Egg Sac, Maggot", "why": "They work through baby balls." }
+      ]
+    },
+    "flagellant": {
+      "name": "The Flagellant", "ball": "egg_sac",
+      "ability": "Balls bounce off the bottom of the screen instead of returning.",
+      "passives": [
+        { "id": "relentless_whip", "why": "Bottom bounces happen all the time with this character." },
+        { "id": "ardent_tire", "why": "Damage and speed grow with each bounce." }
+      ],
+      "avoid": [
+        { "ids": ["hourglass"], "label": "Hourglass on its own", "why": "Bottom bounces add bounces, and each one costs 30% damage, down to 50%." }
+      ]
+    },
+    "makeshift_sisyphus": {
+      "name": "The Makeshift Sisyphus", "ball": "earthquake",
+      "ability": "No direct-hit damage. Area and status damage ×4. No baby balls.",
+      "passives": [
+        { "id": "levitating_rock", "why": "+20% area and status damage, then ×4." },
+        { "id": "magic_staff", "why": "Its bonus is then multiplied by 4." },
+        { "id": "volatile_explosive", "why": "Death explosions are area damage." },
+        { "id": "frozen_spike", "why": "The chill from frozen enemies is area damage." }
+      ],
+      "avoid": [
+        { "ids": ["iron", "dark", "steel", "assassin"], "label": "Iron, Dark, Steel, Assassin", "why": "Their bonus is direct-hit damage, which is zero here." },
+        { "ids": ["diamond_dagger", "emerald_dagger", "ruby_dagger", "sapphire_dagger", "deadeyes_cross", "deadeyes_amulet", "gracious_impaler", "kris_knife", "shadow_blade"], "label": "Critical-hit passives", "why": "They boost direct hits, which deal no damage here." },
+        { "ids": ["argent_stopwatch", "silver_bullet", "hourglass", "peacemaker", "silver_revolver", "sands_of_time", "test_tube", "platinum_dumbbell", "upturned_hatchet", "wagon_wheel", "ardent_tire", "teardrop_necklace", "teardrop_dagger", "sword_breaker"], "label": "Hit-damage boosts: Argent Stopwatch, Silver Bullet and similar", "why": "They raise the damage of ball hits, which is zero here." },
+        { "ids": ["baby_rattle", "war_horn", "cornucopia", "iron_onesie", "hand_me_downs", "baby_armor", "brood_mother", "egg_sac", "maggot"], "label": "Baby balls: passives, Brood Mother, Egg Sac, Maggot", "why": "This character has no baby balls." }
+      ]
+    },
+    "physicist": {
+      "name": "The Physicist", "ball": "light",
+      "ability": "Gravity pulls balls toward the back of the field.",
+      "passives": [
+        { "id": "inglorious_hammer", "why": "Balls reach the back of the field often, and each hit there strikes a random enemy." }
+      ],
+      "avoid": [
+        { "ids": ["platinum_dumbbell"], "label": "Platinum Dumbbell on its own", "why": "Its bonus ends at the back of the field, which gravity reaches sooner." }
+      ]
+    },
+    "tactician": {
+      "name": "The Tactician", "ball": "iron",
+      "ability": "Battles become turn-based."
+    },
+    "radical": {
+      "name": "The Radical", "ball": "wind",
+      "ability": "Plays the run and chooses upgrades automatically.",
+      "note": "Built for automatic runs and resource farming.",
+      "passives": [
+        { "id": "soul_reaver", "why": "Healing on kills covers the AI's mistakes." },
+        { "id": "protective_charm", "why": "Blocks a hit every 60 s." }
+      ],
+      "avoid": [
+        { "ids": ["hand_fan", "reachers_spear"], "label": "Hand Fan, Reacher's Spear", "why": "They depend on your column, and the AI chooses your position." }
+      ]
+    },
+    "falconer": {
+      "name": "The Falconer", "ball": "lightning",
+      "ability": "Two falcons on the sides of the screen fire the balls.",
+      "passives": [
+        { "id": "deadeyes_cross", "why": "Shots come from the sides: Sapphire and Emerald daggers reward side hits." }
+      ]
+    },
+    "carouser": {
+      "name": "The Carouser", "ball": "charm",
+      "ability": "Returning balls briefly orbit you.",
+      "passives": [
+        { "id": "liquid_flame", "why": "Orbiting balls are always on fire." },
+        { "id": "kiss_of_death", "why": "Charmed enemies can die when the charm ends." }
+      ]
+    },
+    "tunneller": {
+      "name": "The Tunneller", "ball": "earthquake",
+      "ability": "Balls wrap around the top and bottom of the screen.",
+      "passives": [
+        { "id": "reachers_drill", "why": "Balls loop around the screen, which triggers Hand Drill." }
+      ]
+    },
+    "tiptoer": {
+      "name": "The Tiptoer", "ball": "laser_h",
+      "ability": "Enemies can't detect you, except bosses and minibosses. Much less health.",
+      "passives": [
+        { "id": "blood_kunai", "why": "Kunai targets bosses and minibosses, the only enemies that see you." },
+        { "id": "protective_charm", "why": "Blocks a hit: health is low." },
+        { "id": "breastplate", "why": "10% less damage taken: health is low." }
+      ],
+      "avoid": [
+        { "ids": ["tormentors_mask", "crown_of_thorns"], "label": "Tormentor's Mask, Crown of Thorns", "why": "Most enemies never detect you, so they rarely trigger." }
+      ]
+    },
+    "hoary_hoarder": {
+      "name": "The Hoary Hoarder", "ball": null,
+      "ability": "Only 2 ball slots. All other slots become passive slots. No starting ball.",
+      "note": "Only 2 ball slots: passives carry the build.",
+      "solo": ["sun", "mosquito_king", "holy_laser"],
+      "passives": [
+        { "id": "grotesque_artillery", "why": "Fires a random special ball every 8 s without using a ball slot." },
+        { "id": "windweaver", "why": "Wind balls from gem pickups." },
+        { "id": "remote_detonator", "why": "Bomb balls from enemy deaths." },
+        { "id": "odiferous_shell", "why": "Close-range defense." }
+      ]
+    },
+    "ballbearer": {
+      "name": "The Ballbearer", "ball": "stone", "noPassives": true,
+      "ability": "Twice as many ball slots, no passive slots.",
+      "note": "No passive slots: spend the extra ball slots on evolutions."
+    },
+    "wallbreaker": {
+      "name": "The Wallbreaker", "ball": "earthquake", "dlc": true,
+      "ability": "The first time a ball hits a wall, it teleports to the opposite side.",
+      "passives": [
+        { "id": "handheld_rupture", "why": "Each teleport is a warp, which triggers its earthquake." },
+        { "id": "volatile_explosive", "why": "Wrapped Explosive triggers on the first wall hit, the moment of the teleport." },
+        { "id": "wagon_wheel", "why": "Also triggers on the first wall hit." }
+      ]
+    },
+    "scrupulous_scoundrel": {
+      "name": "The Scrupulous Scoundrel", "ball": "force", "dlc": true,
+      "ability": "Balls only bounce in perfect diagonals.",
+      "passives": [
+        { "id": "goniometer", "why": "Perfect diagonals give the full +100% first-bounce bonus." }
+      ]
+    },
+    "conduit": {
+      "name": "The Conduit", "ball": "lightning", "dlc": true,
+      "ability": "Area damage from balls is centered on you.",
+      "passives": [
+        { "id": "levitating_rock", "why": "+20% area and status damage." },
+        { "id": "charged_bracelet", "why": "A wider damage zone around you." },
+        { "id": "breastplate", "why": "Enemies come close." }
+      ]
+    },
+    "sentinel": {
+      "name": "The Sentinel", "ball": "force", "dlc": true,
+      "ability": "Aims and fires in any direction, including behind you.",
+      "passives": [
+        { "id": "eyeless_spyglass", "why": "Bent Spyglass rewards aiming backward." },
+        { "id": "shadow_blade", "why": "70% crit chance on hits from behind." }
+      ]
+    },
+    "recollector": {
+      "name": "The Recollector", "ball": "time", "dlc": true,
+      "ability": "Balls come back once they reach your aim cursor, piercing enemies both ways.",
+      "passives": [
+        { "id": "teardrop_dagger", "why": "Every shot has a return trajectory." },
+        { "id": "silver_bullet", "why": "Balls turn at the cursor before a wall, so the bonus lasts." },
+        { "id": "platinum_dumbbell", "why": "Keep the cursor short of the back of the field to keep the bonus." }
+      ]
+    },
+    "right_hand_man": {
+      "name": "The Right Hand Man", "ball": "stone", "dlc": true,
+      "ability": "After the right wall: 2× damage. After the left wall: half damage, and balls pierce.",
+      "passives": [
+        { "id": "eldritch_dagger", "why": "Eldritch Gauntlet raises the right-wall bonus." },
+        { "id": "tilted_dagger", "why": "Emerald Hilted Dagger rewards hits on the enemies' right side." }
+      ]
+    },
+    "scandalmonger": {
+      "name": "The Scandalmonger", "ball": "beast", "dlc": true,
+      "ability": "Returning balls briefly orbit your aim cursor.",
+      "passives": [
+        { "id": "liquid_flame", "why": "Orbiting balls are always on fire." },
+        { "id": "crystal_decanter", "why": "+20% damage while balls orbit." }
+      ]
+    },
+    "potager": {
+      "name": "The Potager", "ball": "wood", "dlc": true,
+      "ability": "All equipped special balls fire fused into one ball. No normal fusing, no baby balls.",
+      "passives": [
+        { "id": "mystic_dipper", "why": "Ancient Ladle copies a component of the fused ball on bounces." },
+        { "id": "levitating_rock", "why": "+20% area and status damage." },
+        { "id": "charged_bracelet", "why": "A wider area for the fused ball." }
+      ],
+      "avoid": [
+        { "ids": ["baby_rattle", "war_horn", "cornucopia", "iron_onesie", "hand_me_downs", "baby_armor"], "label": "Baby-ball passives", "why": "This character has no baby balls." }
+      ]
+    }
+  },
+  "incompatible": [
+    ["itchy_finger", "tactician"],
+    ["repentant", "shieldbearer"], ["repentant", "flagellant"], ["repentant", "tunneller"], ["repentant", "recollector"],
+    ["cohabitants", "spendthrift"], ["cohabitants", "juggler"], ["cohabitants", "makeshift_sisyphus"], ["cohabitants", "falconer"], ["cohabitants", "recollector"],
+    ["embedded", "recollector"],
+    ["shade", "makeshift_sisyphus"], ["shade", "falconer"], ["shade", "sentinel"],
+    ["shieldbearer", "flagellant"], ["shieldbearer", "physicist"], ["shieldbearer", "tactician"], ["shieldbearer", "tunneller"], ["shieldbearer", "recollector"],
+    ["spendthrift", "makeshift_sisyphus"], ["spendthrift", "potager"], ["spendthrift", "recollector"],
+    ["juggler", "recollector"], ["juggler", "sentinel"],
+    ["empty_nester", "potager"],
+    ["flagellant", "physicist"], ["flagellant", "tactician"], ["flagellant", "tunneller"], ["flagellant", "recollector"],
+    ["physicist", "recollector"], ["physicist", "scandalmonger"], ["physicist", "scrupulous_scoundrel"],
+    ["tactician", "carouser"], ["tactician", "scandalmonger"],
+    ["falconer", "sentinel"],
+    ["carouser", "scandalmonger"],
+    ["tunneller", "recollector"],
+    ["hoary_hoarder", "ballbearer"],
+    ["recollector", "right_hand_man"], ["recollector", "scrupulous_scoundrel"], ["recollector", "sentinel"], ["recollector", "wallbreaker"],
+    ["scandalmonger", "sentinel"]
+  ],
+  "matches": [
+    { "a": "itchy_finger", "b": "repentant", "score": 9, "why": "Twice the shots, and every bounce adds 5% damage. Burn and Freeze evolve at once into Frozen Flame.", "evolutions": ["frozen_flame", "magma", "glacier"] },
+    { "a": "itchy_finger", "b": "makeshift_sisyphus", "score": 9, "why": "Burn is status damage and Magma is area damage: both are multiplied by 4. The doubled fire rate stacks burn faster.", "evolutions": ["magma", "swamp", "brimstone"] },
+    { "a": "itchy_finger", "b": "physicist", "score": 8, "why": "Burn and Light evolve at once into Sun, the first step to Black Hole.", "evolutions": ["sun", "black_hole", "frozen_flame"] },
+    { "a": "itchy_finger", "b": "shieldbearer", "score": 8, "why": "Burn and Iron evolve at once into Bomb, then Nuclear Bomb with Poison. Shield bounces double the damage.", "evolutions": ["nuclear_bomb", "magma", "hemorrhage"] },
+    { "a": "itchy_finger", "b": "tunneller", "score": 7, "why": "Burn and Earthquake evolve at once into Magma. The doubled fire rate feeds the wrap-around.", "evolutions": ["magma", "frozen_flame", "swamp"] },
+    { "a": "itchy_finger", "b": "carouser", "score": 7, "why": "Burn and Charm evolve at once into Berserk: affected enemies fight each other.", "evolutions": ["berserk", "magma", "frozen_flame"] },
+    { "a": "itchy_finger", "b": "radical", "score": 7, "why": "Burn and Wind evolve at once into Inferno, then Armageddon with Storm. Built for automatic runs.", "evolutions": ["inferno", "armageddon", "sandstorm"] },
+    { "a": "itchy_finger", "b": "hoary_hoarder", "score": 7, "why": "Burn has the most evolutions, which matters with only 2 ball slots. The doubled fire rate makes each ball count.", "evolutions": ["magma", "frozen_flame", "sun"] },
+    { "a": "itchy_finger", "b": "embedded", "score": 7, "why": "Burn and Poison evolve at once into Brimstone. Piercing shots burn every enemy in line.", "evolutions": ["brimstone", "magma", "frozen_flame"] },
+    { "a": "itchy_finger", "b": "ballbearer", "score": 7, "why": "Burn and Stone evolve at once into Brimstone. Ten ball slots keep the doubled fire rate supplied.", "evolutions": ["brimstone", "magma", "landslide"] },
+    { "a": "itchy_finger", "b": "flagellant", "score": 6, "why": "Burn and Egg Sac evolve at once into Fireworks. Balls stay in play off the bottom.", "evolutions": ["fireworks", "frozen_flame", "magma"] },
+    { "a": "itchy_finger", "b": "recollector", "score": 8, "why": "Balls come back fast and pierce both ways, and Burn and Time evolve at once into Inferno.", "evolutions": ["inferno", "erosion", "black_hole"] },
+    { "a": "itchy_finger", "b": "potager", "score": 8, "why": "Every fast shot fires all balls fused into one. Burn and Wood evolve at once into Ash.", "evolutions": ["ash", "magma", "brimstone"] },
+    { "a": "itchy_finger", "b": "wallbreaker", "score": 8, "why": "Burn and Earthquake evolve at once into Magma. Teleporting balls reach enemies from new angles.", "evolutions": ["magma", "brimstone", "swamp"] },
+    { "a": "itchy_finger", "b": "right_hand_man", "score": 7, "why": "More shots means more right-wall rebounds at 2× damage. Burn and Stone evolve at once into Brimstone.", "evolutions": ["brimstone", "magma", "landslide"] },
+
+    { "a": "repentant", "b": "embedded", "score": 8, "why": "Balls pierce to the wall, then come back through the same enemies. Poison and Freeze evolve at once into Venom.", "evolutions": ["venom", "glacier", "swamp"] },
+    { "a": "repentant", "b": "physicist", "score": 7, "why": "Gravity sends balls to the back wall, where they turn back through enemies. Burn unlocks both Frozen Flame and Sun.", "evolutions": ["frozen_flame", "sun", "freeze_ray"] },
+    { "a": "repentant", "b": "juggler", "score": 7, "why": "Freeze and Lightning evolve at once into Blizzard.", "evolutions": ["blizzard", "glacier", "lightning_rod"] },
+    { "a": "repentant", "b": "ballbearer", "score": 7, "why": "Ten ball slots, each gaining damage per bounce. Freeze and Stone evolve at once into Glacier.", "evolutions": ["glacier", "landslide", "frozen_flame"] },
+    { "a": "repentant", "b": "makeshift_sisyphus", "score": 7, "why": "Freeze and Earthquake evolve at once into Glacier, whose spikes are area damage multiplied by 4.", "evolutions": ["glacier", "magma", "swamp"] },
+    { "a": "repentant", "b": "radical", "score": 6, "why": "Freeze and Wind evolve at once into Blizzard. Built for automatic runs.", "evolutions": ["blizzard", "sandstorm", "frozen_flame"] },
+    { "a": "repentant", "b": "tiptoer", "score": 6, "why": "Freeze and Laser evolve at once into Freeze Ray. Most enemies never detect you.", "evolutions": ["freeze_ray", "holy_laser", "glacier"] },
+    { "a": "repentant", "b": "falconer", "score": 7, "why": "Freeze and Lightning evolve at once into Blizzard, fired from both sides.", "evolutions": ["blizzard", "glacier", "lightning_rod"] },
+    { "a": "repentant", "b": "conduit", "score": 7, "why": "Freeze and Lightning evolve at once into Blizzard, centered on you.", "evolutions": ["blizzard", "glacier", "storm"] },
+    { "a": "repentant", "b": "right_hand_man", "score": 7, "why": "Bounce damage and right-wall damage stack. Freeze and Stone evolve at once into Glacier.", "evolutions": ["glacier", "landslide", "frozen_flame"] },
+
+    { "a": "cohabitants", "b": "flagellant", "score": 8, "why": "Mirrored balls bounce off the bottom and stay in play. Brood Mother and Egg Sac evolve at once into Spider Queen.", "evolutions": ["spider_queen", "maggot", "voluptuous_egg_sac"] },
+    { "a": "cohabitants", "b": "warrior", "score": 7, "why": "Each mirrored copy applies its own bleed. Brood Mother and Bleed evolve at once into Leech.", "evolutions": ["leech", "vampire_lord", "mosquito_king"] },
+    { "a": "cohabitants", "b": "embedded", "score": 7, "why": "Mirrored balls that pierce until the wall. Cell turns Brood Mother into Maggot and Poison into Virus.", "evolutions": ["maggot", "virus", "swamp"] },
+    { "a": "cohabitants", "b": "scandalmonger", "score": 8, "why": "Brood Mother and Beast evolve at once into Wolfpack, and each mirrored copy latches on too.", "evolutions": ["wolfpack", "spider_queen", "mosquito_king"] },
+
+    { "a": "cogitator", "b": "tiptoer", "score": 8, "why": "Both lasers from the start: Holy Laser at the first evolution.", "evolutions": ["holy_laser", "x_ray", "freeze_ray"] },
+    { "a": "cogitator", "b": "physicist", "score": 7, "why": "Laser and Light evolve at once into Laser Beam, one half of X Ray.", "evolutions": ["laser_beam", "holy_laser", "x_ray"] },
+    { "a": "cogitator", "b": "makeshift_sisyphus", "score": 7, "why": "Laser damage counts as area damage, so it is multiplied by 4.", "evolutions": ["holy_laser", "radiation_beam", "magma"] },
+    { "a": "cogitator", "b": "embedded", "score": 6, "why": "Laser and Poison evolve at once into Radiation Beam.", "evolutions": ["radiation_beam", "tumor", "holy_laser"] },
+
+    { "a": "embedded", "b": "makeshift_sisyphus", "score": 9, "why": "Poison is status damage multiplied by 4, and piercing balls poison every enemy in line. Poison and Earthquake evolve at once into Swamp.", "evolutions": ["swamp", "virus", "magma"] },
+    { "a": "embedded", "b": "empty_nester", "score": 7, "why": "Several piercing copies per shot. Poison and Ghost evolve at once into Virus.", "evolutions": ["virus", "phantom", "swamp"] },
+    { "a": "embedded", "b": "warrior", "score": 7, "why": "Bleed and Poison evolve at once into Virus, which spreads between enemies.", "evolutions": ["virus", "hemorrhage", "swamp"] },
+    { "a": "embedded", "b": "radical", "score": 6, "why": "Poison and Wind evolve at once into Noxious. Built for automatic runs.", "evolutions": ["noxious", "swamp", "sandstorm"] },
+    { "a": "embedded", "b": "tiptoer", "score": 6, "why": "Laser and Poison evolve at once into Radiation Beam. Most enemies never detect you.", "evolutions": ["radiation_beam", "tumor", "holy_laser"] },
+    { "a": "embedded", "b": "tunneller", "score": 7, "why": "Poison and Earthquake evolve at once into Swamp. Wrapping balls keep piercing.", "evolutions": ["swamp", "virus", "magma"] },
+    { "a": "embedded", "b": "hoary_hoarder", "score": 6, "why": "Poison spreads by itself, so one ball slot goes a long way.", "evolutions": ["virus", "swamp", "brimstone"] },
+    { "a": "embedded", "b": "wallbreaker", "score": 8, "why": "Piercing balls teleport at the first wall and keep piercing. Poison and Earthquake evolve at once into Swamp.", "evolutions": ["swamp", "virus", "magma"] },
+    { "a": "embedded", "b": "potager", "score": 7, "why": "The fused ball pierces until the wall. Poison and Wood evolve at once into Ivy.", "evolutions": ["ivy", "swamp", "virus"] },
+
+    { "a": "shade", "b": "shieldbearer", "score": 8, "why": "Iron and Dark evolve at once into Assassin, whose backstabs gain 30%, and Shade's balls start from behind.", "evolutions": ["assassin", "sniper", "vampire_lord"] },
+    { "a": "shade", "b": "empty_nester", "score": 8, "why": "Each shot fires several copies of one ball, and Dark hits for 3×. Dark and Ghost evolve at once into Phantom.", "evolutions": ["phantom", "banshee", "vampire_lord"] },
+    { "a": "shade", "b": "physicist", "score": 7, "why": "Light and Dark evolve at once into Flicker. Burn adds Sun, then Black Hole.", "evolutions": ["sun", "black_hole", "flicker"] },
+    { "a": "shade", "b": "spendthrift", "score": 7, "why": "The whole volley lands from behind. Vampire and Dark evolve at once into Vampire Lord.", "evolutions": ["vampire_lord", "mosquito_king", "nosferatu"] },
+    { "a": "shade", "b": "warrior", "score": 6, "why": "Bleed and Dark each evolve into Vampire Lord with Vampire.", "evolutions": ["vampire_lord", "hemorrhage", "assassin"] },
+    { "a": "shade", "b": "carouser", "score": 7, "why": "Charm and Dark evolve at once into Incubus, one half of Satan.", "evolutions": ["incubus", "satan", "berserk"] },
+    { "a": "shade", "b": "scrupulous_scoundrel", "score": 7, "why": "Dark and Force evolve at once into Misfortune. Predictable angles from behind.", "evolutions": ["misfortune", "assassin", "vampire_lord"] },
+
+    { "a": "shieldbearer", "b": "warrior", "score": 8, "why": "Bleed and Iron evolve at once into Hemorrhage, a boss killer. Shield bounces double the damage.", "evolutions": ["hemorrhage", "vampire_lord", "leech"] },
+    { "a": "shieldbearer", "b": "spendthrift", "score": 8, "why": "The whole volley bounces off the shield for double damage. Bleed unlocks both Vampire Lord and Hemorrhage.", "evolutions": ["vampire_lord", "hemorrhage", "mosquito_king"] },
+    { "a": "shieldbearer", "b": "juggler", "score": 7, "why": "Lightning and Iron evolve at once into Lightning Rod.", "evolutions": ["lightning_rod", "storm", "bomb"] },
+    { "a": "shieldbearer", "b": "ballbearer", "score": 7, "why": "Iron and Stone make Steel, then Laser Cutter with a Laser.", "evolutions": ["laser_cutter", "landslide", "glacier"] },
+    { "a": "shieldbearer", "b": "falconer", "score": 7, "why": "Lightning and Iron evolve at once into Lightning Rod.", "evolutions": ["lightning_rod", "storm", "blizzard"] },
+    { "a": "shieldbearer", "b": "conduit", "score": 7, "why": "Area damage centers on you, behind the shield. Lightning and Iron evolve at once into Lightning Rod.", "evolutions": ["lightning_rod", "storm", "ironwood"] },
+    { "a": "shieldbearer", "b": "scrupulous_scoundrel", "score": 8, "why": "Fixed diagonals make shield bounces predictable. Iron and Force evolve at once into Bullet.", "evolutions": ["bullet", "laser_cutter", "stalagmite"] },
+    { "a": "shieldbearer", "b": "sentinel", "score": 7, "why": "Shoot behind you for backstabs, with the shield in front. Iron and Force evolve at once into Bullet.", "evolutions": ["bullet", "assassin", "lightning_rod"] },
+    { "a": "shieldbearer", "b": "right_hand_man", "score": 8, "why": "Shield and right wall both multiply damage. Iron and Stone make Steel, then Laser Cutter.", "evolutions": ["laser_cutter", "glacier", "landslide"] },
+    { "a": "shieldbearer", "b": "potager", "score": 7, "why": "The fused ball bounces off the shield for double damage. Iron and Wood evolve at once into Ironwood.", "evolutions": ["ironwood", "bomb", "lightning_rod"] },
+
+    { "a": "spendthrift", "b": "ballbearer", "score": 9, "why": "Ten ball slots fired in a single volley.", "evolutions": ["mosquito_king", "mosquito_kingdom", "landslide"] },
+    { "a": "spendthrift", "b": "flagellant", "score": 8, "why": "The full volley bounces off the bottom and stays in play. Vampire and Egg Sac evolve at once into Mosquito Swarm.", "evolutions": ["mosquito_swarm", "mosquito_kingdom", "spider_queen"] },
+    { "a": "spendthrift", "b": "warrior", "score": 8, "why": "Bleed and Vampire evolve at once into Vampire Lord: steady healing from the volley.", "evolutions": ["vampire_lord", "mosquito_king", "nosferatu"] },
+    { "a": "spendthrift", "b": "scandalmonger", "score": 7, "why": "Beast and Vampire evolve at once into Werewolf, which heals on kills.", "evolutions": ["werewolf", "mosquito_king", "wolfpack"] },
+
+    { "a": "juggler", "b": "makeshift_sisyphus", "score": 8, "why": "Lightning is area damage multiplied by 4, aimed where the lob lands.", "evolutions": ["storm", "magma", "swamp"] },
+    { "a": "juggler", "b": "scandalmonger", "score": 7, "why": "Lightning and Beast evolve at once into Thunderbird.", "evolutions": ["thunderbird", "lightning_rod", "kaiju"] },
+
+    { "a": "empty_nester", "b": "makeshift_sisyphus", "score": 8, "why": "Neither uses baby balls, and each shot fires several copies of an area ball multiplied by 4.", "evolutions": ["virus", "swamp", "magma"] },
+    { "a": "empty_nester", "b": "hoary_hoarder", "score": 7, "why": "Only two ball slots, and every shot multiplies one of them.", "evolutions": ["phantom", "virus", "soul_sucker"] },
+    { "a": "empty_nester", "b": "recollector", "score": 6, "why": "Several copies per shot, each piercing out and back.", "evolutions": ["erosion", "timestop", "virus"] },
+
+    { "a": "flagellant", "b": "scandalmonger", "score": 8, "why": "Beast and Egg Sac evolve at once into Spider Queen.", "evolutions": ["spider_queen", "wolfpack", "mosquito_swarm"] },
+
+    { "a": "makeshift_sisyphus", "b": "tiptoer", "score": 7, "why": "Laser damage counts as area damage, so it is multiplied by 4. Most enemies never detect you.", "evolutions": ["holy_laser", "radiation_beam", "magma"] },
+    { "a": "makeshift_sisyphus", "b": "radical", "score": 6, "why": "Earthquake and Wind evolve at once into Sandstorm. Built for automatic runs.", "evolutions": ["sandstorm", "magma", "swamp"] },
+    { "a": "makeshift_sisyphus", "b": "falconer", "score": 7, "why": "Lightning area damage is multiplied by 4 and fired from both sides.", "evolutions": ["storm", "magma", "glacier"] },
+    { "a": "makeshift_sisyphus", "b": "conduit", "score": 8, "why": "Area damage is multiplied by 4 and centered on you.", "evolutions": ["storm", "magma", "glacier"] },
+    { "a": "makeshift_sisyphus", "b": "potager", "score": 9, "why": "Every shot fuses all balls into one area ball, multiplied by 4. Neither uses baby balls.", "evolutions": ["ivy", "magma", "swamp"] },
+    { "a": "makeshift_sisyphus", "b": "scrupulous_scoundrel", "score": 7, "why": "Force and Earthquake evolve at once into Stalagmite, whose area damage is multiplied by 4.", "evolutions": ["stalagmite", "magma", "swamp"] },
+    { "a": "makeshift_sisyphus", "b": "scandalmonger", "score": 7, "why": "Beast and Earthquake evolve at once into Kaiju, which damages nearby enemies every second.", "evolutions": ["kaiju", "magma", "swamp"] },
+
+    { "a": "physicist", "b": "tiptoer", "score": 7, "why": "Light and Laser evolve at once into Laser Beam, one half of X Ray.", "evolutions": ["laser_beam", "holy_laser", "x_ray"] },
+
+    { "a": "tactician", "b": "warrior", "score": 7, "why": "Turn-based: time to aim every shot. Bleed and Iron evolve at once into Hemorrhage.", "evolutions": ["hemorrhage", "vampire_lord", "lightning_rod"] },
+    { "a": "tactician", "b": "shade", "score": 7, "why": "Turn-based backstabs. Iron and Dark evolve at once into Assassin.", "evolutions": ["assassin", "sniper", "vampire_lord"] },
+    { "a": "tactician", "b": "ballbearer", "score": 7, "why": "Ten balls to plan each turn. Iron and Stone make Steel, then Laser Cutter.", "evolutions": ["laser_cutter", "landslide", "glacier"] },
+    { "a": "tactician", "b": "scrupulous_scoundrel", "score": 7, "why": "Turn-based aiming with fixed diagonals. Iron and Force evolve at once into Bullet.", "evolutions": ["bullet", "stalagmite", "lightning_rod"] },
+    { "a": "tactician", "b": "right_hand_man", "score": 7, "why": "Time to line up right-wall rebounds. Iron and Stone make Steel, then Laser Cutter.", "evolutions": ["laser_cutter", "glacier", "landslide"] },
+    { "a": "tactician", "b": "sentinel", "score": 7, "why": "Time to aim backward each turn. Iron and Force evolve at once into Bullet.", "evolutions": ["bullet", "assassin", "lightning_rod"] },
+
+    { "a": "radical", "b": "ballbearer", "score": 7, "why": "Stone and Wind evolve at once into Sandstorm. Built for automatic runs.", "evolutions": ["sandstorm", "landslide", "glacier"] },
+    { "a": "radical", "b": "conduit", "score": 7, "why": "Lightning and Wind evolve at once into Storm, centered on you.", "evolutions": ["storm", "blizzard", "armageddon"] },
+    { "a": "radical", "b": "recollector", "score": 7, "why": "Time and Wind evolve at once into Erosion, which hits both ways.", "evolutions": ["erosion", "inferno", "timestop"] },
+    { "a": "radical", "b": "falconer", "score": 6, "why": "Lightning and Wind evolve at once into Storm. Built for automatic runs.", "evolutions": ["storm", "blizzard", "lightning_rod"] },
+    { "a": "radical", "b": "tunneller", "score": 6, "why": "Earthquake and Wind evolve at once into Sandstorm. Built for automatic runs.", "evolutions": ["sandstorm", "magma", "swamp"] },
+
+    { "a": "falconer", "b": "scandalmonger", "score": 7, "why": "Lightning and Beast evolve at once into Thunderbird.", "evolutions": ["thunderbird", "lightning_rod", "kaiju"] },
+
+    { "a": "carouser", "b": "warrior", "score": 6, "why": "Bleed and Charm evolve at once into Berserk.", "evolutions": ["berserk", "vampire_lord", "hemorrhage"] },
+
+    { "a": "tunneller", "b": "ballbearer", "score": 8, "why": "Stone and Earthquake evolve at once into Landslide.", "evolutions": ["landslide", "glacier", "sandstorm"] },
+    { "a": "tunneller", "b": "wallbreaker", "score": 7, "why": "Balls come back in from every edge: top and bottom, then sides.", "evolutions": ["magma", "swamp", "sandstorm"] },
+    { "a": "tunneller", "b": "scrupulous_scoundrel", "score": 7, "why": "Force and Earthquake evolve at once into Stalagmite.", "evolutions": ["stalagmite", "magma", "swamp"] },
+    { "a": "tunneller", "b": "sentinel", "score": 7, "why": "Force and Earthquake evolve at once into Stalagmite.", "evolutions": ["stalagmite", "magma", "swamp"] },
+    { "a": "tunneller", "b": "right_hand_man", "score": 7, "why": "Stone and Earthquake evolve at once into Landslide.", "evolutions": ["landslide", "glacier", "magma"] },
+    { "a": "tunneller", "b": "scandalmonger", "score": 7, "why": "Beast and Earthquake evolve at once into Kaiju.", "evolutions": ["kaiju", "magma", "swamp"] },
+
+    { "a": "tiptoer", "b": "conduit", "score": 8, "why": "Enemies can't detect you, so they walk into the area damage centered on you.", "evolutions": ["storm", "freeze_ray", "holy_laser"] },
+
+    { "a": "ballbearer", "b": "wallbreaker", "score": 8, "why": "Stone and Earthquake evolve at once into Landslide. Ten balls teleporting across the field.", "evolutions": ["landslide", "glacier", "magma"] },
+
+    { "a": "warrior", "b": "scandalmonger", "score": 7, "why": "Bleed and Beast evolve at once into Hedgehog.", "evolutions": ["hedgehog", "wolfpack", "vampire_lord"] },
+    { "a": "warrior", "b": "recollector", "score": 6, "why": "Each pass out and back applies bleed again.", "evolutions": ["vampire_lord", "hemorrhage", "erosion"] },
+
+    { "a": "wallbreaker", "b": "scandalmonger", "score": 7, "why": "Beast and Earthquake evolve at once into Kaiju.", "evolutions": ["kaiju", "magma", "swamp"] },
+    { "a": "wallbreaker", "b": "sentinel", "score": 7, "why": "Force and Earthquake evolve at once into Stalagmite.", "evolutions": ["stalagmite", "magma", "swamp"] },
+    { "a": "wallbreaker", "b": "scrupulous_scoundrel", "score": 7, "why": "Force and Earthquake evolve at once into Stalagmite. Diagonals make each teleport predictable.", "evolutions": ["stalagmite", "magma", "swamp"] },
+
+    { "a": "conduit", "b": "potager", "score": 6, "why": "The fused ball's area damage centers on you.", "evolutions": ["ironwood", "storm", "ivy"] }
+  ]
+}
