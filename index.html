@@ -70,7 +70,7 @@
   h1, h2 { margin: 0; line-height: 1.1; letter-spacing: 0.02em; }
   h1 { font-size: 30px; }
   h2 { font-size: 24px; }
-  h3 { font-size: 20px; margin: 0; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 20px; margin: 0 0 8px; }
   p { margin: 0; }
   ol, ul { margin: 0; padding: 0; list-style: none; }
   a { color: var(--accent); text-underline-offset: 2px; }
@@ -193,7 +193,6 @@
   /* Build: four ranked lists in a grid. */
   .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
   .item { display: flex; gap: 8px; padding: 8px 0; }
-  .item + .item { border-top: 1px solid var(--border); }
   .rank { flex: none; width: 12px; padding-top: 2px; color: var(--text-muted); font-size: 12px; font-variant-numeric: tabular-nums; text-align: right; }
   .item-body { min-width: 0; flex: 1; }
   .item-title { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 24px; }
@@ -283,11 +282,10 @@
 <footer class="footer">
   <div class="row">
     <div class="credits">
-      <p>Unofficial fan guide by <a href="https://hugobernier.info/">Hugo Bernier</a> for BALL x PIT version <span id="game-version">1.308</span>, not affiliated with Kenny Sun or Devolver Digital.</p>
+      <p>Unofficial fan guide by <a href="https://hugobernier.info/">Hugo Bernier</a> for <a href="https://www.ballxpit.com/">BALL x PIT</a> version <span id="game-version">1.308</span>, not affiliated with Kenny Sun or Devolver Digital.</p>
       <p>Game data adapted from the <a href="https://ballxpit.wiki.gg/">BALL x PIT Wiki</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), <a href="https://dood.gg/en/ball-x-pit/">dood.gg</a> and <a href="https://www.dexerto.com/wikis/ball-x-pit/all-evolution-recipes-combinations/">Dexerto</a>.</p>
     </div>
     <ul>
-      <li><a href="https://www.ballxpit.com/">Official site</a></li>
       <li><a href="https://github.com/hugobibliothecarius/ballxpit_matchmaker_guide">Source code</a></li>
       <li><a href="https://github.com/hugobibliothecarius/ballxpit_matchmaker_guide#license">License</a></li>
       <li><a href="https://github.com/hugobibliothecarius/ballxpit_matchmaker_guide/blob/main/AI-DECLARATION.md">AI use</a></li>
