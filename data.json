@@ -619,6 +619,7 @@
     { "a": "empty_nester", "b": "makeshift_sisyphus", "score": 8, "why": "Neither uses baby balls, and each shot fires several copies of an area ball multiplied by 4.", "evolutions": ["virus", "swamp", "magma"] },
     { "a": "empty_nester", "b": "hoary_hoarder", "score": 7, "why": "Only two ball slots, and every shot multiplies one of them.", "evolutions": ["phantom", "virus", "soul_sucker"] },
     { "a": "empty_nester", "b": "recollector", "score": 6, "why": "Several copies per shot, each piercing out and back.", "evolutions": ["erosion", "timestop", "virus"] },
+    { "a": "empty_nester", "b": "falconer", "score": 8, "why": "The falcons fire the Empty Nester's copies, so each shot multiplies one ball many times. Instant kills and damage based on enemy health gain the most.", "evolutions": ["black_hole", "hemorrhage", "flash"] },
 
     { "a": "flagellant", "b": "scandalmonger", "score": 8, "why": "Beast and Egg Sac evolve at once into Spider Queen.", "evolutions": ["spider_queen", "wolfpack", "mosquito_swarm"] },
 

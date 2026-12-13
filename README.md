@@ -52,8 +52,9 @@ BALL x PIT and its content belong to their owners. This guide is not affiliated 
 
 ## Sources
 
-Game data is adapted from the BALL x PIT Wiki, available under CC BY-SA 4.0. The other two sources cover the Risen Ballbylon expansion.
+Game data is adapted from the BALL x PIT Wiki, available under CC BY-SA 4.0. dood.gg and Dexerto cover the Risen Ballbylon expansion. The Reddit post documents the match of The Falconer and The Empty Nester.
 
 - [BALL x PIT Wiki](https://ballxpit.wiki.gg/): Characters, Balls, Passives and Matchmaker pages
 - [dood.gg, BALL x PIT database](https://dood.gg/en/ball-x-pit/)
 - [Dexerto, “All Ball x Pit Evolutions: Full combination list”](https://www.dexerto.com/wikis/ball-x-pit/all-evolution-recipes-combinations/)
+- [Remote-Sky75, “"Best" Falconer (w/ The Empty Nest) Build - 5k+ NG9”, r/BALLxPIT on Reddit](https://www.reddit.com/r/BALLxPIT/comments/1r5yeih/best_falconerw_the_empty_nest_build_5k_ng9/)
