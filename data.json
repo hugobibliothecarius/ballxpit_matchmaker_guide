@@ -287,7 +287,7 @@
     "cogitator": {
       "name": "The Cogitator", "ball": "laser_v",
       "ability": "Chooses upgrades, fusions and evolutions automatically.",
-      "note": "Upgrades are picked automatically: this plan shows what to hope for."
+      "note": "The plan shows what to hope for."
     },
     "embedded": {
       "name": "The Embedded", "ball": "poison",
@@ -390,7 +390,7 @@
     "radical": {
       "name": "The Radical", "ball": "wind",
       "ability": "Plays the run and chooses upgrades automatically.",
-      "note": "Built for automatic runs and resource farming.",
+      "note": "Built for resource farming.",
       "passives": [
         { "id": "soul_reaver", "why": "Healing on kills covers the AI's mistakes." },
         { "id": "protective_charm", "why": "Blocks a hit every 60 s." }
@@ -436,7 +436,7 @@
     "hoary_hoarder": {
       "name": "The Hoary Hoarder", "ball": null,
       "ability": "Only 2 ball slots. All other slots become passive slots. No starting ball.",
-      "note": "Only 2 ball slots: passives carry the build.",
+      "note": "Passives carry the build.",
       "solo": ["sun", "mosquito_king", "holy_laser"],
       "passives": [
         { "id": "grotesque_artillery", "why": "Fires a random special ball every 8 s without using a ball slot." },
@@ -448,7 +448,7 @@
     "ballbearer": {
       "name": "The Ballbearer", "ball": "stone", "noPassives": true,
       "ability": "Twice as many ball slots, no passive slots.",
-      "note": "No passive slots: spend the extra ball slots on evolutions."
+      "note": "Spend the extra ball slots on evolutions."
     },
     "wallbreaker": {
       "name": "The Wallbreaker", "ball": "earthquake", "dlc": true,
